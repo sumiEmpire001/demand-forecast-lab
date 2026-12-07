@@ -21,7 +21,7 @@ inline std::vector<double> predict(std::vector<double> history,std::size_t windo
 inline double backtest_mae(const std::vector<double>& history,std::size_t window){
  if(!window||history.size()<=window)throw std::invalid_argument("insufficient history");
  for(double x:history)if(!std::isfinite(x)||x<0)throw std::invalid_argument("invalid history");
- double total=0;for(std::size_t i=window;i<history.size();++i){std::vector<double> past(history.begin(),history.begin()+i);total+=std::abs(history[i]-moving_average(past,window));}
+ double total=0;for(std::size_t i=window;i<history.size();++i){std::vector<double> past(history.begin(),history.begin()+i);total+=std::abs(history[i]-moving_average(past,window));if(!std::isfinite(total))throw std::overflow_error("MAE sum overflow");}
  return total/(history.size()-window);
 }
 }
