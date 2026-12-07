@@ -1,0 +1,2 @@
+# C++ moving-average companion
+Header-only C++11 algorithm: `demand_forecast.hpp`. The Python CLI remains authoritative for CSV/date parsing, JSON reports and date continuity checks. C++ accepts already validated numeric history; it does not parse dates or files. Inputs must be finite and nonnegative, window must fit history, and horizon is limited to 365. This is a deterministic baseline, not a trained or seasonal model. Forecasts are not purchasing advice. Build: `cmake -S cpp -B build && cmake --build build && ctest --test-dir build --output-on-failure`.
